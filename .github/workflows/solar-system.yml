@@ -1,0 +1,29 @@
+name: solar-system-workflow
+on: 
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - feature
+
+jobs:
+  unit-testing: 
+
+    name: unit-testing
+   # continue_on_error: true
+    runs-on: ubuntu-latest
+    steps: 
+    - name: Checkout Repositry
+      uses: actions/checkout@v4
+
+    - name: setup nodejs version 18
+      uses: actions/setup-node@v3
+      with:
+        node-version: 18
+    
+    - name: Install dependencies
+      run: npm installll
+
+    - name: Run unit tests
+      if: success() || failure()
+      run: npm test
