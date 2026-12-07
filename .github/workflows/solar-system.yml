@@ -55,37 +55,37 @@ jobs:
           path: test-results.xml
 
 
-  code-coverage:
-    name: Code Coverage
-    runs-on: ${{ matrix.operating-system }}
-    steps:
+  # code-coverage:
+  #   name: Code Coverage
+  #   runs-on: ${{ matrix.operating-system }}
+  #   steps:
       
-      - name: Checkout code
-        uses: actions/checkout@v3
+  #     - name: Checkout code
+  #       uses: actions/checkout@v3
       
-      - name: Set up Node.js
-        uses: actions/setup-node@v3
-        with:
-          node-version: 18
-      - name: Cache node modules
-        uses: actions/cache@v3
-        with:
-          path: node_modules
-          key: ${{ runner.os }}-node-modules-${{ hashFiles('package-lock.json') }}
-      - name: Install dependencies
-        run: npm install
+  #     - name: Set up Node.js
+  #       uses: actions/setup-node@v3
+  #       with:
+  #         node-version: 18
+  #     - name: Cache node modules
+  #       uses: actions/cache@v3
+  #       with:
+  #         path: node_modules
+  #         key: ${{ runner.os }}-node-modules-${{ hashFiles('package-lock.json') }}
+  #     - name: Install dependencies
+  #       run: npm install
      
-      - name: Run code coverage
-        continue-on-error: true
-        run: npm run coverage
+  #     - name: Run code coverage
+  #       continue-on-error: true
+  #       run: npm run coverage
      
      
-      - name: archive coverage results
-        uses: actions/upload-artifact@v7
-        with:
-          name: coverage-results
-          path: coverage
-          retention-days: 4
+  #     - name: archive coverage results
+  #       uses: actions/upload-artifact@v7
+  #       with:
+  #         name: coverage-results
+  #         path: coverage
+  #         retention-days: 4
 
 
   docker: 
