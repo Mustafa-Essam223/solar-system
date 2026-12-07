@@ -1,93 +1,27 @@
-name: solar-system-workflow
+name: Solar System Workflow
 on: 
   workflow_dispatch:
   push:
     branches:
       - main
-      - feature
+      - feature/*
+    
+env:
+  MONGO_URI: 'mongodb+srv://supercluster.d83jj.mongodb.net/superData'
+  MONGO_USERNAME: ${{ vars.MONGO_USERNAME }}
+  MONGO_PASSWORD: ${{ secrets.MONGO_PASSWORD }}                
+
 
 jobs:
-  unit-testing: 
-
-    name: unit-testing
-    strategy:
-      matrix:
-        node-version: [18,20]
-        operating-system: [ubuntu-latest, macos-latest]
-    
-    
-    runs-on: ${{ matrix.operating-system }}
-    steps: 
-    - name: Checkout Repositry
-      uses: actions/checkout@v4
-
-    - name: setup nodejs version 18
-      uses: actions/setup-node@v3
-      with:
-        node-version: ${{ matrix.node-version }}
-    
-    - name: Cache node modules
-      uses: actions/cache@v3
-      with:
-        path: ~/.npm
-        key: ${{ runner.os }}-node-modules-${{ hashFiles('package-lock.json') }}
-        
-
-    - name: Install dependencies
-      continue-on-error: true
-      run: npm install
-    
-    
-    - name: unit test
-      id: unit-test-step
-      run: npm test
-      
-    - name: Archive test results
-      if: always()
-      uses: actions/upload-artifact@v7
-      with:
-        name: test-results
-        path: test-results.xml
-
-    # - name: check code coverage
-    #   continue-on-error: true
-    #   run: npm run coverage
-      
-      
-    # - name: Run unit tests
-    #   if: success() || failure()
-    #   run: npm test
-
-  code-coverage:
-    name: code-coverage
+  unit-testing:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js
+      - uses: actions/checkout@v3
+      - name: Set up Node.js
         uses: actions/setup-node@v3
         with:
-          node-version: 18
-
-      - name: Cache node modules
-        uses: actions/cache@v3
-        with:
-          path: node_modules
-          key: ${{ runner.os }}-node-modules-${{ hashFiles('package-lock.json') }}
-      
-
+          node-version: '18'
       - name: Install dependencies
         run: npm install
-
-      - name: Run code coverage
-        continue-on-error: true
-        run: npm run coverage
-
-      - name: Upload coverage report
-        uses: actions/upload-artifact@v7
-        with:
-          name: code-coverage-report
-          path: coverage
-          retention-days: 5
-
+      - name: Run unit tests
+        run: npm test
