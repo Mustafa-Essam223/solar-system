@@ -22,6 +22,7 @@ jobs:
             operating-system: macos-latest
 
     runs-on: ${{matrix.operating-system}}
+    timeout-minutes: 2
     steps:
       - uses: actions/checkout@v3
       - name: Set up Node.js
