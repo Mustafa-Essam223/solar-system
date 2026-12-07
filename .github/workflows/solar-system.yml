@@ -37,3 +37,32 @@ jobs:
         with:
           name: mocha-test-results
           path: test-results.xml
+
+
+  code-coverage:
+    name: Code Coverage
+    runs-on: ${{ matrix.operating-system }}
+    steps:
+      
+      - name: Checkout code
+        uses: actions/checkout@v3
+      
+      - name: Set up Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: 18
+      
+      - name: Install dependencies
+        run: npm install
+     
+      - name: Run code coverage
+        continue-on-error: true
+        run: npm run coverage
+     
+     
+      - name: archive coverage results
+        uses: actions/upload-artifact@v7
+        with:
+          name: coverage-results
+          path: coverage
+          retention-days: 5
