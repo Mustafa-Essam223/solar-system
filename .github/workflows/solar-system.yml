@@ -30,9 +30,15 @@ jobs:
           node-version: ${{matrix.node-version}}
       - name: Install dependencies
         run: npm install
+
+
       - name: Run unit tests
+        id: unit-tests-id
         run: npm test
+
+
       - name: archive test results
+        if: steps.unit-tests-id.outcome == 'failure' || steps.unit-tests-id.outcome == 'success'
         uses: actions/upload-artifact@v7
         with:
           name: mocha-test-results
