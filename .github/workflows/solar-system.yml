@@ -90,7 +90,7 @@ jobs:
 
   docker: 
     name: docker build and push 
-    needs: [unit-testing, code-coverage]
+    needs: unit-testing
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
